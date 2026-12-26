@@ -22,6 +22,20 @@ toLatin('Меъёр, Исҳоқ, концерт');           // 'Meʼyor, Isʼho
 - Lotindan kirillga oʻgirishda `ь`, `ъ` va `ц` ni faqat harflardan tiklab boʻlmaydi. Koʻp uchraydigan soʻzlar uchun roʻyxat bor (`src/translit.js`, `STEMS`), qolganlari harfma-harf oʻgiriladi: `sirk` → `сирк`.
 - Rim raqamlari, havolalar va xorijiy soʻzlar ajratilmaydi: `XXI` → `ХХИ`.
 
+## Yangi alifbo (Ö Ğ Ş Ç)
+
+```js
+import { toCyrillic, toLatin, toNewLatin, toOldLatin } from 'uz-kit';
+
+toNewLatin("O'zbekiston, Toshkent shahri"); // 'Özbekiston, Toşkent şahri'
+toOldLatin('Özbekiston');                   // 'Oʻzbekiston'
+toNewLatin(toLatin('Ўзбекистон'));          // 'Özbekiston'
+toCyrillic(toOldLatin('Özbekiston'));       // 'Ўзбекистон'
+```
+
+- Yangi alifbo [2027-yil 22-aprelda kuchga kiradi](https://www.uzdaily.uz/en/uzbekistan-to-introduce-revised-latin-alphabet-in-april-2027/), shuning uchun `toLatin` hozircha amaldagi yozuvni beradi.
+- `Isʼhoq` kabi soʻzlarda tutuq belgisi saqlanadi. Yangi imlo qoidalarida bu qanday yozilishi rasmiy manbada topilmadi.
+
 ## Sonni soʻz bilan yozish
 
 ```js

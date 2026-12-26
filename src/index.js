@@ -1,3 +1,3 @@
 export { numberToWords } from './number.js';
-export { toCyrillic, toLatin } from './translit.js';
+export { toCyrillic, toLatin, toNewLatin, toOldLatin } from './translit.js';
 export { addWorkdays, isWorkday } from './workdays.js';
