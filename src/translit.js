@@ -105,3 +105,31 @@ export function toCyrillic(text) {
     })
     .replace(SOFT_MONTHS_RE, (month) => month + (month === month.toUpperCase() ? 'Ь' : 'ь'));
 }
+
+const NEW_LETTERS = { ö: 'oʻ', ğ: 'gʻ', ş: 'sh', ç: 'ch' };
+const OLD_TO_NEW = Object.fromEntries(Object.entries(NEW_LETTERS).map(([n, old]) => [old, n]));
+const OLD_LETTER_RE = new RegExp(`[og]${APOS}|sh|ch`, 'giu');
+
+/**
+ * Amaldagi lotin yozuvini 2027-yil 22-apreldan kuchga kiradigan alifboga oʻgiradi (Ö Ğ Ş Ç).
+ * @param {string} text
+ * @returns {string}
+ */
+export function toNewLatin(text) {
+  return text.replace(OLD_LETTER_RE, (match) => {
+    const out = OLD_TO_NEW[match.toLowerCase().replace(new RegExp(APOS), 'ʻ')];
+    return isUpper(match[0]) ? out.toUpperCase() : out;
+  });
+}
+
+/**
+ * Yangi alifbodagi matnni (Ö Ğ Ş Ç) amaldagi lotin yozuviga qaytaradi.
+ * @param {string} text
+ * @returns {string}
+ */
+export function toOldLatin(text) {
+  const src = text.normalize('NFC');
+  return src.replace(/[öğşç]/giu, (match, offset) =>
+    matchCase(NEW_LETTERS[match.toLowerCase()], match, src[offset - 1], src[offset + 1]),
+  );
+}
