@@ -64,6 +64,20 @@ addWorkdays('2026-12-26', 3);                  // '2026-12-30'
 - **2027 dastlabki:** qoʻshimcha dam olish kunlari haqidagi farmon hali chiqmagan, Ramazon hayiti (9-mart) va Qurbon hayiti (16-may) sanalari taxminiy. Muhim muddatlar uchun rasmiy manbani tekshiring.
 - Boshqa yillar uchun taxmin qilinmaydi, `RangeError` beradi.
 
+## JSHSHIR va STIR
+
+```js
+import { isValidPinfl, isValidStir } from 'uz-kit';
+
+isValidPinfl('31210632040244'); // true, qarordagi rasmiy misol
+isValidPinfl('31210632040245'); // false, nazorat raqami xato
+isValidStir('200000000');       // true
+```
+
+- JSHSHIRda uzunlik, tugʻilgan sana va nazorat raqami tekshiriladi. Qoida [1996-yilgi 200-son qarordan](https://lex.uz/ru/docs/444922) olingan. Bu qaror 2022-yilda yangisi bilan almashtirilgan, yangi matn bilan solishtirilmagan.
+- STIRda faqat 9 ta raqam ekani tekshiriladi, nazorat raqamining formulasi [rasmiy hujjatda berilmagan](https://lex.uz/ru/docs/499477).
+- `true` raqam haqiqatan berilganini bildirmaydi, faqat yozilishi toʻgʻri ekanini bildiradi.
+
 ## Ishlab chiqish
 
 ```bash
