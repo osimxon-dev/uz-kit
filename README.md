@@ -1,17 +1,17 @@
-# uz-kit
+# uzbek-kit
 
 Oʻzbek dasturchilari uchun kichik funksiyalar toʻplami. Tashqi kutubxonalarsiz, Node.js 20+ va brauzerda ishlaydi.
 
 ## Oʻrnatish
 
 ```bash
-npm install github:osimxon-dev/uz-kit
+npm install uzbek-kit
 ```
 
 ## Lotin ↔ kirill
 
 ```js
-import { toCyrillic, toLatin } from 'uz-kit';
+import { toCyrillic, toLatin } from 'uzbek-kit';
 
 toCyrillic("Oʻzbekiston, Toshkent shahri"); // 'Ўзбекистон, Тошкент шаҳри'
 toLatin('Меъёр, Исҳоқ, концерт');           // 'Meʼyor, Isʼhoq, konsert'
@@ -25,7 +25,7 @@ toLatin('Меъёр, Исҳоқ, концерт');           // 'Meʼyor, Isʼho
 ## Yangi alifbo (Ö Ğ Ş Ç)
 
 ```js
-import { toCyrillic, toLatin, toNewLatin, toOldLatin } from 'uz-kit';
+import { toCyrillic, toLatin, toNewLatin, toOldLatin } from 'uzbek-kit';
 
 toNewLatin("O'zbekiston, Toshkent shahri"); // 'Özbekiston, Toşkent şahri'
 toOldLatin('Özbekiston');                   // 'Oʻzbekiston'
@@ -39,7 +39,7 @@ toCyrillic(toOldLatin('Özbekiston'));       // 'Ўзбекистон'
 ## Sonni soʻz bilan yozish
 
 ```js
-import { numberToWords, toCyrillic } from 'uz-kit';
+import { numberToWords, toCyrillic } from 'uzbek-kit';
 
 `${numberToWords(1250000)} soʻm`; // 'bir million ikki yuz ellik ming soʻm'
 toCyrillic(numberToWords(45));    // 'қирқ беш'
@@ -51,7 +51,7 @@ toCyrillic(numberToWords(45));    // 'қирқ беш'
 ## Ish kunlari
 
 ```js
-import { addWorkdays, isWorkday } from 'uz-kit';
+import { addWorkdays, isWorkday } from 'uzbek-kit';
 
 isWorkday('2026-12-31');                       // false
 isWorkday('2026-03-23', { sixDayWeek: true }); // true, besh kunlik haftada false
@@ -67,7 +67,7 @@ addWorkdays('2026-12-26', 3);                  // '2026-12-30'
 ## JSHSHIR va STIR
 
 ```js
-import { isValidPinfl, isValidStir } from 'uz-kit';
+import { isValidPinfl, isValidStir } from 'uzbek-kit';
 
 isValidPinfl('31210632040244'); // true, qarordagi rasmiy misol
 isValidPinfl('31210632040245'); // false, nazorat raqami xato
