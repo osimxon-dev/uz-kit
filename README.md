@@ -34,6 +34,22 @@ toCyrillic(numberToWords(45));    // 'қирқ беш'
 - Hujjatlarda bir xil oʻqilishi uchun 100 va 1000 doim `bir yuz`, `bir ming` deb yoziladi.
 - Faqat butun son qabul qilinadi. Kasr yoki aniqligi yoʻqolgan son yaxlitlanmaydi, `TypeError` beradi. 2^53 va undan katta sonlar uchun `BigInt` bering (10^18 dan kichik).
 
+## Ish kunlari
+
+```js
+import { addWorkdays, isWorkday } from 'uz-kit';
+
+isWorkday('2026-12-31');                       // false
+isWorkday('2026-03-23', { sixDayWeek: true }); // true, besh kunlik haftada false
+addWorkdays('2026-12-26', 3);                  // '2026-12-30'
+```
+
+- Standart holat besh kunlik ish haftasi, olti kunlik uchun `{ sixDayWeek: true }` bering.
+- `addWorkdays` boshlangʻich kunni sanamaydi, manfiy son bilan orqaga sanaydi.
+- **2026:** [Prezident farmoni](https://president.uz/oz/lists/view/8832) boʻyicha.
+- **2027 dastlabki:** qoʻshimcha dam olish kunlari haqidagi farmon hali chiqmagan, Ramazon hayiti (9-mart) va Qurbon hayiti (16-may) sanalari taxminiy. Muhim muddatlar uchun rasmiy manbani tekshiring.
+- Boshqa yillar uchun taxmin qilinmaydi, `RangeError` beradi.
+
 ## Ishlab chiqish
 
 ```bash
