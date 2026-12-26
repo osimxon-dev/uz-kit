@@ -1,0 +1,19 @@
+{
+  "name": "uz-kit",
+  "version": "0.1.0",
+  "description": "Oʻzbek dasturchilari uchun kichik funksiyalar toʻplami",
+  "type": "module",
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/osimxon-dev/uz-kit.git"
+  },
+  "keywords": ["uzbek", "uzbekistan", "lotin", "kirill"],
+  "license": "MIT"
+}
